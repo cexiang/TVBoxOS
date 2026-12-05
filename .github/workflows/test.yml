@@ -74,6 +74,8 @@ jobs:
           else
             sed -i "/jitpack.io/a\        maven { url 'https://o0halflife0o.github.io/crosswalk/releases/crosswalk/android/maven2' }" build.gradle
           fi
+          echo '修复Chaquopy的Python路径'
+          sed -i 's#buildPython(.*)#buildPython("python3")#' pyramid/build.gradle
       - name: Compress Source Code
         if: ${{ env.commit }}
         working-directory: TVBoxOSC
